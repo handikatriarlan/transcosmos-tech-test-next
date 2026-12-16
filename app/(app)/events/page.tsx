@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Event tracking",
 };
 
+export const instant = false;
+
 export default function EventsPage() {
   return <EventsDashboard />;
 }

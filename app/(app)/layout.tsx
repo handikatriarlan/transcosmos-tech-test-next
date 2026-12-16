@@ -3,6 +3,8 @@ import { AppShell } from "@/components/layout/app-shell";
 import { AppShellFallback } from "@/components/layout/app-shell-fallback";
 import { requireServerUser } from "@/lib/session";
 
+export const instant = false;
+
 async function ProtectedShell({ children }: { children: ReactNode }) {
   const user = await requireServerUser();
   return (
