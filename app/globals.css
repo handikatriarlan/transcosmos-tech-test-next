@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --canvas: #f5f0e6;
+  --canvas-deep: #ece5d8;
+  --surface: #fffdf9;
+  --surface-muted: #f9f5ed;
+
+  --ink: #231f1a;
+  --ink-soft: #4b4339;
+  --muted: #6a6054;
+  --line: #e3dacb;
+  --line-strong: #cdc1ae;
+
+  --accent: #b83a1f;
+  --accent-hover: #9a2f18;
+  --accent-soft: #f7e3db;
+  --on-accent: #fffaf5;
+
+  --success: #2f6244;
+  --success-soft: #e4f0e7;
+  --warning: #8a5310;
+  --warning-soft: #f8ebd3;
+  --info: #2c5a7c;
+  --info-soft: #e2eef5;
+  --danger: #b42318;
+  --danger-soft: #fbe6e2;
+  --neutral-soft: #efe9de;
+
+  --ink-panel: #231f1a;
+  --on-ink: #f6efe4;
+  --on-ink-muted: #c7bbaa;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-canvas: var(--canvas);
+  --color-canvas-deep: var(--canvas-deep);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-ink-panel: var(--ink-panel);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --radius-control: 0.625rem;
+  --radius-card: 0.875rem;
+  --radius-sheet: 1.125rem;
+
+  --shadow-overlay: 0 28px 70px -32px rgb(35 31 26 / 0.45);
+  --shadow-raised: 0 1px 2px rgb(35 31 26 / 0.06), 0 8px 24px -18px rgb(35 31 26 / 0.25);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans), "Segoe UI", sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  dialog::backdrop {
+    background: rgb(35 31 26 / 0.5);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
